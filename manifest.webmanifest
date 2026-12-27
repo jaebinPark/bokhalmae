@@ -1,0 +1,17 @@
+{
+  "name": "복할매 점방",
+  "short_name": "복할매",
+  "description": "복할매가 십이목패로 풀어 주는 운세, 궁합, 사주",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c120c",
+  "theme_color": "#1c120c",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

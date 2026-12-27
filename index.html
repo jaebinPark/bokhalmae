@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1c120c">
+<meta name="description" content="복할매가 십이목패로 풀어 주는 오늘의 운세, 궁합, 사주">
+<title>복할매 점방</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="assets/door-closed.jpg">
+<script>
+  // 카카오톡 안의 창에서는 바로가기를 깔 수 없어서, 바깥 브라우저(크롬·사파리)로 바로 넘김
+  (function () {
+    var ua = navigator.userAgent || "";
+    if (/KAKAOTALK/i.test(ua)) location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+  })();
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+
+    <!-- ① 문 화면 (하루 한 번) -->
+    <section id="scr-door" class="screen">
+      <div class="layer bg" id="doorBg"></div>
+      <div class="door-zones"><!-- 구역은 config.js의 DOOR.zones로 그려짐 --></div>
+      <p class="door-hint">문을 열고 들어오거라</p>
+    </section>
+
+    <!-- ② 처음 온 사람: 인사와 정보 입력 -->
+    <section id="scr-intro" class="screen">
+      <div class="layer bg" id="introBg"></div>
+      <div class="halmae-slot intro-halmae" id="introHalmae"></div>
+      <div class="bubble intro-bubble" id="introSay"></div>
+      <div class="sheet" id="introForm"></div>
+    </section>
+
+    <!-- ③ 할매 앞 (메인) -->
+    <section id="scr-room" class="screen">
+      <div class="layer bg" id="roomBg"></div>
+      <!-- 홈 영상 (config.js의 ROOM_VIDEOS 중 하나를 골라 재생) -->
+      <video class="layer room-video wait" id="roomVideo" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback hidden></video>
+      <div class="layer dark" id="roomDark"></div>
+      <!-- 홈 영상 가장자리를 은은하게 어둡게 감싸는 그라데이션 (영상끼리 미묘한 차이를 가려 줌) -->
+      <div class="layer room-vignette" id="roomVignette"></div>
+      <div class="altar" id="altar"></div>
+      <div class="lanterns" id="lanterns"></div>
+      <div class="halmae-slot" id="halmae"></div>
+      <button class="prop" id="candleDesk" aria-label="촛불"></button>
+      <button class="prop" id="envelope" aria-label="돈봉투"></button>
+      <div class="signs" id="signs"></div>
+      <!-- ④ 패 고르기: 다른 화면으로 넘어가지 않고 홈화면 위에서 패 12장이 아래에서 올라옴 -->
+      <div class="pick-layer" id="pickLayer" hidden>
+        <div class="pick-head"><span id="pickCount"></span></div>
+        <div class="tiles" id="tiles"></div>
+        <button class="btn main pick-go" id="pickGo" disabled>패 펼치기</button>
+      </div>
+      <div class="bubble room-bubble" id="roomSay"></div>
+      <div class="items-bar" id="itemsBar"></div>
+      <button class="three-btn" id="threeBtn"></button>
+      <button class="gear" id="gear" aria-label="설정">⚙</button>
+    </section>
+
+    <!-- ⑤ 한지 풀이 -->
+    <section id="scr-result" class="screen">
+      <div class="hanji" id="hanji">
+        <div class="hanji-in" id="resultBody"></div>
+        <div class="hanji-foot">
+          <button class="btn" id="btnShare">공유하기</button>
+          <button class="btn main" id="btnBack">돌아가기</button>
+        </div>
+        <div class="result-banner" id="resultBanner"></div>
+      </div>
+    </section>
+
+    <!-- ⑥ 소원빌기 -->
+    <section id="scr-wish" class="screen">
+      <div class="layer bg" id="wishBg"></div>
+      <video id="wishVideo" class="wish-video" playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video>
+      <div class="halmae-slot wish-halmae" id="wishHalmae"></div>
+      <div class="wish-candle" id="wishCandle"><i></i></div>
+      <div class="bubble wish-bubble" id="wishSay"></div>
+      <div class="wish-paper" id="wishPaper">
+        <textarea id="wishText" placeholder="여기에 소원을 적거라"></textarea>
+        <div class="wish-count" id="wishCount"></div>
+      </div>
+      <div class="wish-actions" id="wishActions"></div>
+      <div class="wish-black" id="wishBlack"></div>
+    </section>
+
+    <!-- ⑦ 잠자리 (소원빌기 뒤) -->
+    <section id="scr-sleep" class="screen">
+      <div class="layer bg" id="sleepBg"></div>
+      <video id="sleepVideo" class="sleep-video" playsinline muted loop preload="none" disablepictureinpicture disableremoteplayback></video>
+      <audio id="sleepAudio" loop preload="none"></audio>
+      <div class="sleep-candle"><i></i></div>
+      <div class="sleep-night">잘 자거라, 아가</div>
+      <a id="sleep109" class="sleep-109" href="tel:109">이야기 들어 줄 곳 · 109</a>
+      <div class="sleep-ctl" id="sleepCtl"><button class="btn" id="sleepStop">그만 볼게요</button></div>
+    </section>
+
+    <div id="layers"></div>
+    <div id="toast"></div>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
+<!-- 가로로 돌리면 덮는 안내 (style.css의 #rotateNote) -->
+<div id="rotateNote" aria-live="polite"><div><div class="rot-icon"></div>휴대폰을 세로로 돌려 주세요</div></div>
+</body>
+</html>
