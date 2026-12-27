@@ -1143,8 +1143,20 @@ async function showResult(v, { replace = false, fresh = false } = {}) {
       named ? `${named}: ${grade.label} · ${CONFIG.APP_NAME}` : `${CONFIG.APP_NAME} · ${g.label}: ${grade.label}`,
       named ? { title: named, fileName: named.replace(/\s*·\s*/g, "-").replace(/\s+/g, "") } : {});
   })();
+  // 사진 공유 뒤: 링크를 한 번 더 따로 보내게 (새로 누르는 순간이어야 공유창이 열림)
+  const askShareLink = () => {
+    const m = modal(`<h2>링크도 보내거라</h2><p class="say">카톡 같은 곳에는 사진만 갔을 수 있느니라. 앱 주소도 같은 방에 보내 주거라.</p><div class="row2"><button class="btn" data-l="no">괜찮아요</button><button class="btn main" data-l="go">링크 보내기</button></div>`);
+    m.box.querySelector('[data-l="no"]').onclick = () => m.close();
+    m.box.querySelector('[data-l="go"]').onclick = async () => {
+      m.close();
+      const { res, text } = await shareP.shareLink();
+      if (res === "copied") toast("앱 주소를 복사했느니라. 붙여 넣어 보내거라");
+      else if (res === "manual") { const m2 = modal(`<h2>링크 보내기</h2><p class="small">아래 글을 길게 눌러 복사해서 보내거라.</p><textarea class="share-text" readonly rows="4">${esc(text)}</textarea>`); const ta = m2.box.querySelector(".share-text"); ta.focus(); ta.select(); }
+    };
+  };
   $("#btnShare").onclick = async () => {
-    const { res, text, file } = await shareP.share();
+    const { res, text, file, withFile } = await shareP.share();
+    if (withFile) return askShareLink(); // 사진을 보냈으면 링크도 따로 보낼지 물음 (카톡 등은 사진만 감)
     if (res === "cancel-copied") toast("공유는 그만두었고, 글과 앱 주소는 복사해 두었느니라");
     else if (res === "shared-copied") toast("글과 앱 주소도 복사해 두었느니라. 사진만 갔으면 붙여 넣어 보내거라");
     else if (res === "copied") toast("공유 글과 앱 주소를 복사했느니라. 붙여 넣어 보내거라");

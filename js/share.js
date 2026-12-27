@@ -120,7 +120,7 @@ export function prepareShare(info, fallbackText, opts = {}) {
         // 사진과 함께 글도 보내지만 카톡 등 많은 앱이 글을 버림 → 글·주소를 미리 복사해 두고(기다리지 않음) 바로 공유창
         copyP = tryCopy(text);
         await navigator.share({ files: [file], title: shareTitle, text });
-        return { res: (await copiedSoon()) ? "shared-copied" : "shared", text };
+        return { res: (await copiedSoon()) ? "shared-copied" : "shared", text, withFile: true };
       }
       if (navigator.share) { await navigator.share({ title: shareTitle, text: fallbackText, url }); return { res: "shared", text }; }
     } catch (e) {
@@ -143,7 +143,16 @@ export function prepareShare(info, fallbackText, opts = {}) {
     const ok = await Promise.race([tryCopy(text), new Promise(r => setTimeout(() => r(false), 1500))]);
     return ok ? { res: "copied", text } : { res: "manual", text, file };
   }
-  return { share, ready };
+  // 링크만 따로 보내기 (사진을 보낸 뒤 "링크도 보내기" 단추에서. 카톡은 사진과 함께 보낸 글을 버리므로)
+  async function shareLink() {
+    try {
+      if (navigator.share) { await navigator.share({ title: shareTitle, text: `${fallbackText}\n할매한테 오늘 운을 물어보거라 👉`, url }); return { res: "shared", text }; }
+    } catch (e) {
+      if (e && e.name === "AbortError") return { res: "cancel", text };
+    }
+    return copyOrShow();
+  }
+  return { share, shareLink, ready };
 }
 
 export async function shareCard(info, fallbackText) { return (await prepareShare(info, fallbackText).share()).res; }

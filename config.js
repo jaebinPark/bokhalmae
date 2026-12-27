@@ -5,7 +5,7 @@ export const CONFIG = {
   APP_NAME: "복할매 점방",
   VERSION: "1.0.0",
   // 올릴 때마다 sw.js의 VERSION과 같이 바꾸기. 그래야 휴대폰이 예전 그림 주소(예: 지난번 패 그림)를 잊고 새 그림을 찾음
-  BUILD: "v88",
+  BUILD: "v89",
   SITE_URL: "https://jaebinpark.github.io/bokhalmae/", // 배포한 앱 주소 (공유할 때 글에 붙음). 비어 있으면 지금 열린 주소
   INSTAGRAM: "bok_halmae", // 설정 화면 맨 위 할매 인스타그램 계정
 
