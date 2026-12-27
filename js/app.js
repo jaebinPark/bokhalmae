@@ -453,25 +453,47 @@ document.getElementById("app").addEventListener("click", e => {
   if (top && top.el && !top.locked) closeLayer(top);
 });
 // 휴대폰 뒤로 가기: 맨 위 창을 닫음. 아무것도 없으면 나갈지 물음
-function guard() { history.pushState({ guard: 1 }, ""); }
-window.addEventListener("popstate", async () => {
+// 브라우저는 사람이 누르지 않았을 때 만든 기록을 뒤로 가기에서 건너뛰어 버림(바로 나가짐) →
+// 막이 기록은 누르기·글쇠를 누른 순간에만 만들고, 뒤로 가기로 써 버리면 다음 누를 때 다시 만듦
+let guardArmed = false, leaving = false;
+function guard(force = false) {
+  if (guardArmed) return;
+  const ua = navigator.userActivation;
+  if (!force && ua && !ua.isActive) return; // 다음 누를 때 만듦
+  history.pushState({ guard: 1 }, ""); guardArmed = true;
+}
+for (const t of ["click", "keydown", "touchend"]) document.addEventListener(t, () => { if (!leaving) guard(); }, true);
+/** 정말 나가기: 막이 기록이 있으면 그것까지 건너뜀 */
+function leave() {
+  leaving = true; history.go(guardArmed ? -2 : -1);
+  setTimeout(() => { leaving = false; guardArmed = false; }, 1500); // 같은 앱 기록에 내려앉아 안 나가졌으면 다시 지킴
+}
+window.addEventListener("popstate", async e => {
+  if (leaving) return;
+  if (e.state && e.state.guard) { guardArmed = true; return; } // 앞으로 가기로 막이 기록에 돌아옴: 그대로 둠
+  guardArmed = false; // 막이 기록을 뒤로 가기가 써 버림
+  if (backAsking) { guard(true); return; } // 묻는 창이 떠 있는 동안 또 뒤로 가면 창을 겹쳐 띄우지 않음
   const top = stack[stack.length - 1];
   if (top) {
-    guard();
+    guard(true); // 누르지 않았어도 다시 만들어 둠 (받아 주는 브라우저에서는 연달아 뒤로 가도 안 나가짐)
     if (top.locked) return;
-    if (top.confirm) { if (await confirmBox(top.confirm, "내려놓고 가기", "계속 고르기")) closeLayer(top); return; }
+    if (top.confirm) { if (await askBack(top.confirm, "내려놓고 가기", "계속 고르기")) closeLayer(top); return; }
     closeLayer(top);
     return;
   }
+  guard(true); // 묻는 동안 또 뒤로 가도 나가지지 않게 (나가기는 '나가기' 단추로)
   if (current === "scr-room" && canNudge()) return exitNudge();
-  if (await confirmBox("오늘은 그만 가겠느냐?", "나가기", "더 있기")) history.back();
+  if (await askBack("오늘은 그만 가겠느냐?", "나가기", "더 있기")) leave();
   else guard();
 });
+let backAsking = false;
+async function askBack(...a) { backAsking = true; try { return await confirmBox(...a); } finally { backAsking = false; } }
 
 // ---------- 프로필 입력 양식 ----------
 function formHtml({ withRelation = false, values = {}, submit = "일러 드리기", nameLabel = "이름" } = {}) {
   const y0 = new Date().getFullYear(), b = values.birth || {};
-  const years = Array.from({ length: y0 - 1919 }, (_, i) => y0 - i).map(y => `<option ${b.year === y ? "selected" : ""}>${y}</option>`).join("");
+  const ySel = b.year || 1990; // 처음 적을 때는 1990년에서 시작 (목록은 그대로 올해~1920년)
+  const years = Array.from({ length: y0 - 1919 }, (_, i) => y0 - i).map(y => `<option ${ySel === y ? "selected" : ""}>${y}</option>`).join("");
   const opt = (n, sel, from = 1) => Array.from({ length: n }, (_, i) => i + from).map(v => `<option value="${v}" ${sel === v ? "selected" : ""}>${v}</option>`).join("");
   const m30 = (b.minute || 0) >= 15 && (b.minute || 0) < 45 ? 30 : 0; // 예전 5분 단위 값은 가까운 쪽으로
   const mins = [0, 30].map(m => `<option value="${m}" ${m30 === m ? "selected" : ""}>${m}분</option>`).join("");
@@ -541,7 +563,9 @@ function start() {
   engine(); // 계산 코드는 바로 받기 시작
   setTimeout(warmUp, s.profile ? 1500 : 4000); // 나머지는 첫 화면이 먼저 뜬 뒤에 (처음 온 사람은 이름 적는 화면에서 바로 시작)
   if (s.settings.test) document.title = "[테스트] " + CONFIG.APP_NAME;
-  history.replaceState({ base: 1 }, ""); guard();
+  // 새로고침했을 때 이미 막이 기록 위라면 그 아래가 바탕 기록이니 그대로 씀 (바탕이 둘 생기지 않게)
+  if (history.state && history.state.guard) guardArmed = true;
+  else { history.replaceState({ base: 1 }, ""); guard(); }
   // 늦은 밤 기록 (하루 한 번)
   const h = hourKST(), c = CONFIG.COMFORT.E_night;
   if (h >= c.from && h < c.to && (s.events.night || []).slice(-1)[0] !== t) logEvent("night");
@@ -2025,10 +2049,11 @@ async function exitNudge() {
   back.className = "modal-back clear"; back.style.zIndex = 30;
   back.innerHTML = `<div class="modal point-bubble"><p class="say">${esc(line.text)}</p><div class="row2"><button class="btn" data-n="go">그냥 갈게요</button><button class="btn main" data-n="open">털고 갈게요</button></div></div>`;
   $("#layers").appendChild(back);
-  const end = () => { back.remove(); setHalmae($("#halmae"), "idle"); $("#envelope").classList.remove("beckon"); };
+  backAsking = true; // 이 창이 떠 있는 동안 또 뒤로 가면 겹쳐 띄우지 않음
+  const end = () => { backAsking = false; back.remove(); setHalmae($("#halmae"), "idle"); $("#envelope").classList.remove("beckon"); };
   back.addEventListener("click", e => { if (e.target === back) { end(); guard(); } });
   back.querySelector('[data-n="open"]').onclick = () => { end(); guard(); envelope(); };
-  back.querySelector('[data-n="go"]').onclick = () => { end(); declineNudge(); history.back(); };
+  back.querySelector('[data-n="go"]').onclick = () => { end(); declineNudge(); leave(); };
 }
 
 // 오늘의 세 가지 두루마리

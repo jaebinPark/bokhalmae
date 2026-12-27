@@ -19,8 +19,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #app { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 #stage {
   position: relative; overflow: hidden; background: var(--night);
-  width: min(100vw, calc(max(100dvh, var(--full-h, 0px)) * 9 / 16)); height: min(100dvh, calc(100vw * 16 / 9));
-  container-type: size; font-size: 4.1cqw;
+  --stage-w: min(100vw, calc(max(100dvh, var(--full-h, 0px)) * 9 / 16));
+  width: var(--stage-w); height: min(100dvh, calc(100vw * 16 / 9));
+  /* 글자 크기는 무대 너비 기준 (무대 자신의 cqw는 창 너비로 계산돼 컴퓨터에서 글자가 너무 커짐) */
+  container-type: size; font-size: calc(var(--stage-w) * 0.041);
 }
 .screen { position: absolute; inset: 0; display: none; }
 .screen.on { display: block; animation: fadeIn .35s ease; }
