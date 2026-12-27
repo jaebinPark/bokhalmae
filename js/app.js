@@ -1110,22 +1110,48 @@ async function showResult(v, { replace = false, fresh = false } = {}) {
   $("#resultBody").querySelectorAll("[data-tile]").forEach(async d => { const u = await findAsset("tile-" + d.dataset.tile); if (u) d.style.backgroundImage = `url("${u}")`; else d.style.background = "#b08a5a"; });
   $("#btnBack").onclick = async () => { hanji.classList.add("rollup"); await sleep(400); closeLayer(); };
   // 공유 카드는 결과 화면이 열릴 때 미리 그려 둠 (누르는 순간 바로 공유창을 열어야 휴대폰이 허락함)
+  // 카드에는 화면에 나온 풀이 글 전체를 담음 (버튼·봉투·다음 걸음은 빼고, 사주 편지는 넣음)
+  const shareBlocks = (() => {
+    const out = [], root = $("#resultBody"), firstSeal = root.querySelector(".seal"), txt = el => (el.innerText || el.textContent || "").replace(/[ \t]+/g, " ").trim();
+    const sel = ".seal .t1, .seal .t2, .seal .t3, .seal .ptype, .note, .five, h2, h3, p, .box, .pair > div, .dw > div, .reroll-words .slow";
+    for (const el of root.querySelectorAll(sel)) {
+      const end = el.closest(".hanji-end");
+      if (end && !el.closest(".letter")) continue; // 끝의 버튼·권유 칸은 빼고 편지만
+      if (el.closest(".box, .pair, .dw, .five") && !el.matches(".box, .pair > div, .dw > div, .five")) continue; // 이미 담은 칸 안의 글
+      if (el.closest(".seal") === firstSeal && el.matches(".t1")) continue; // 첫 줄은 아래 shareP에서 따로
+      if (el.closest(".seal") === firstSeal && el.matches(".t2, .t3")) { out.push({ k: el.matches(".t2") ? "h3" : "why", t: txt(el), head: true }); continue; } // 카드 머리와 같으면 뒤에서 뺌
+      const t = el.matches(".five") ? [...el.querySelectorAll(".el")].map(e => txt(e).replace(/\s+/g, " ")).join(" · ") : txt(el);
+      if (!t) continue;
+      const k = el.matches("h2") ? "h2" : el.matches("h3") ? "h3" : el.matches(".box, .pair > div, .dw > div") ? "box"
+        : el.matches(".sign") ? "sign" : el.matches(".why, .note, .seal .t1, .seal .t3, .five") ? "why" : el.matches(".seal .t2, .seal .ptype") ? "h3" : "p";
+      out.push({ k, t });
+    }
+    return out;
+  })();
   const shareP = (() => {
     const r = v.result, g = SIGN[v.type];
     const grade = v.type === "saju" ? r.yearFortune.grade : r.grade;
     const summary = v.type === "compat" ? r.summary.text : v.type === "saju" ? r.yearFortune.overall.text : r.overall.text;
-    const who = v.type === "friend" ? `${v.extra.friend}의 ` : v.type === "compat" ? `${S().profile.name} · ${v.extra.partner} ` : "";
-    return prepareShare({ title: `${who}${g.label} · ${fmtDate(v.date)}`, gradeChar: grade.hanja || grade.label.slice(0, 1), gradeLabel: grade.label, tagline: grade.tagline || "",
-      tiles: r.cards.map(c => ({ id: c.id, name: c.name, reversed: c.reversed })), summary: summary.split(/(?<=[.?!])\s/).slice(0, 2).join(" ") },
-      `${CONFIG.APP_NAME} · ${who}${g.label}: ${grade.label}`);
+    // 친구운세·궁합은 그 사람 이름으로 (공유창 제목·글·그림 제목·파일 이름)
+    const named = v.type === "friend" ? `${v.extra.friend}의 오늘 운세` : v.type === "compat" ? `${S().profile.name} · ${v.extra.partner} 궁합` : "";
+    const head = named || g.label;
+    const title = `${head} · ${fmtDate(v.date)}`, same = new Set([title, grade.label, grade.tagline || "", v.type === "compat" ? `${S().profile.name} · ${v.extra.partner}` : ""].map(s => s.trim()));
+    const t1 = $("#resultBody .seal .t1"); // 화면 맨 위 첫 줄(궁합 사이·사주 다음 날짜·내년 시작일 등)이 카드 제목과 다르면 앞에 붙임
+    const blocks = (t1 && !same.has(t1.textContent.trim()) ? [{ k: "why", t: t1.textContent.trim() }] : []).concat(shareBlocks.filter(b => !(b.head && same.has(b.t))));
+    return prepareShare({ title, gradeChar: grade.hanja || grade.label.slice(0, 1), gradeLabel: grade.label, tagline: grade.tagline || "",
+      tiles: r.cards.map(c => ({ id: c.id, name: c.name, role: c.role, reversed: c.reversed })), summary: summary.split(/(?<=[.?!])\s/).slice(0, 2).join(" "), blocks },
+      named ? `${named}: ${grade.label} · ${CONFIG.APP_NAME}` : `${CONFIG.APP_NAME} · ${g.label}: ${grade.label}`,
+      named ? { title: named, fileName: named.replace(/\s*·\s*/g, "-").replace(/\s+/g, "") } : {});
   })();
   $("#btnShare").onclick = async () => {
     const { res, text, file } = await shareP.share();
-    if (res === "copied") toast("공유 글과 앱 주소를 복사했느니라. 붙여 넣어 보내거라");
+    if (res === "cancel-copied") toast("공유는 그만두었고, 글과 앱 주소는 복사해 두었느니라");
+    else if (res === "shared-copied") toast("글과 앱 주소도 복사해 두었느니라. 사진만 갔으면 붙여 넣어 보내거라");
+    else if (res === "copied") toast("공유 글과 앱 주소를 복사했느니라. 붙여 넣어 보내거라");
     else if (res === "saved") toast("카드 그림 받기를 시작하고 글과 주소도 복사했느니라");
     else if (res === "manual") { // 복사도 막힌 곳: 글을 보여 주고 직접 복사하게
       let objUrl = null;
-      const m = modal(`<h2>공유하기</h2><p class="small">아래 글을 길게 눌러 복사해서 보내거라.</p><textarea class="share-text" readonly rows="4">${esc(text)}</textarea>${file ? `<p class="small"><a id="shareImg" download="bokhalmae.png">카드 그림 받기</a></p>` : ""}`, { onClose: () => objUrl && URL.revokeObjectURL(objUrl) });
+      const m = modal(`<h2>공유하기</h2><p class="small">아래 글을 길게 눌러 복사해서 보내거라.</p><textarea class="share-text" readonly rows="4">${esc(text)}</textarea>${file ? `<p class="small"><a id="shareImg" download="${esc(file.name || "bokhalmae.png")}">카드 그림 받기</a></p>` : ""}`, { onClose: () => objUrl && URL.revokeObjectURL(objUrl) });
       const ta2 = m.box.querySelector(".share-text"); ta2.focus(); ta2.select();
       const a = m.box.querySelector("#shareImg"); if (a) a.href = objUrl = URL.createObjectURL(file);
     }
