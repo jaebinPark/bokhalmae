@@ -337,7 +337,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sleep-ctl { position: absolute; bottom: 9%; width: 100%; text-align: center; opacity: 0; pointer-events: none; transition: opacity .4s; }
 .sleep-ctl.on { opacity: 1; pointer-events: auto; }
 .sleep-ctl .btn { background: rgba(40,28,20,.8); color: #f1e1c2; border-color: rgba(255,220,170,.3); }
-.result-banner { display: none; height: 56px; flex: 0 0 56px; align-items: center; justify-content: center; background: rgba(30,20,14,.92); padding-bottom: env(safe-area-inset-bottom); }
+.result-banner { display: none; min-height: 56px; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: rgba(30,20,14,.92); padding: 3px 0 calc(3px + env(safe-area-inset-bottom)); }
+.result-banner .banner-placeholder { height: 42px; }
+/* 경제적 이해관계 표시: 배너 바로 위, 스크롤 없이 늘 보이게, 배경과 잘 구분되는 크기·색 */
+.banner-note { font-family: var(--sans); font-size: 11px; line-height: 1.3; color: rgba(255,240,215,.92); text-align: center; padding: 0 8px; word-break: keep-all; text-wrap: balance; }
+.ad-tag { display: inline-block; margin-right: 4px; padding: 0 4px; border: 1px solid rgba(255,240,215,.85); border-radius: 3px; font-weight: 700; font-size: 10.5px; line-height: 1.35; }
+/* 쿠팡 배너: 화면이 좁으면 비율 그대로 줄임 */
+.banner-frame { display: block; border: 0; width: min(calc(var(--bw) * 1px), 96%); height: auto; aspect-ratio: var(--bw) / var(--bh); }
 .result-banner.on { display: flex; }
 .banner-placeholder { width: 92%; height: 76%; border: 1px dashed rgba(255,230,190,.3); border-radius: 6px; color: rgba(255,230,190,.45); font-family: var(--sans); font-size: .65em; display: flex; align-items: center; justify-content: center; }
 /* 2단계: 눈빛이 바뀐 할매 */

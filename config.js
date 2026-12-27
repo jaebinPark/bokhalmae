@@ -5,7 +5,7 @@ export const CONFIG = {
   APP_NAME: "복할매 점방",
   VERSION: "1.0.0",
   // 올릴 때마다 sw.js의 VERSION과 같이 바꾸기. 그래야 휴대폰이 예전 그림 주소(예: 지난번 패 그림)를 잊고 새 그림을 찾음
-  BUILD: "v89",
+  BUILD: "v90",
   SITE_URL: "https://jaebinpark.github.io/bokhalmae/", // 배포한 앱 주소 (공유할 때 글에 붙음). 비어 있으면 지금 열린 주소
   INSTAGRAM: "bok_halmae", // 설정 화면 맨 위 할매 인스타그램 계정
 
@@ -99,8 +99,10 @@ export const CONFIG = {
   REVEAL: { FLIP_MS: 900, HOLD_MS: 900 },
   // 파하기 장면: SECONDS = 움직이는 webp를 보여 주는 시간(그림 길이에 맞춰 고치기), MAX_SECONDS = 영상일 때 최대 시간(초)
   BURN: { SECONDS: 3, MAX_SECONDS: 8 },
-  // 결과 맨 아래 배너 광고를 띄울 운세 (daily 하루운세 · compat 궁합 · friend 친구운세)
-  RESULT_BANNER_TYPES: ["daily", "compat", "friend"],
+  // 결과 맨 아래 배너 광고를 띄울 운세 (daily 하루 · weekly 주 · monthly 월 · compat 궁합 · saju 사주 · friend 친구 · nextyear/nextyear2 내년·내후년)
+  RESULT_BANNER_TYPES: ["daily", "weekly", "monthly", "compat", "saju", "friend", "nextyear", "nextyear2"],
+  // 쿠팡 파트너스 다이나믹 배너 (iframe 코드의 src 주소와 크기). src가 비어 있으면 "광고 자리" 빈칸만 보임
+  COUPANG_BANNER: { src: "https://ads-partners.coupang.com/widgets.html?id=1073104&template=carousel&trackingCode=AF7749326&subId=&width=320&height=50&tsource=", w: 320, h: 50 }, // 쿠팡 파트너스 "복할매 결과 하단 띠" 배너
   LAYOUT: {
     halmae: { left: 22, top: 20, width: 56, height: 44 },
     altar: { left: 6, top: 30, width: 22, height: 18 },     // 할매 뒤 왼쪽 제사상 (은잔·금잔)

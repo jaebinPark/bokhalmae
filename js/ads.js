@@ -12,7 +12,13 @@ async function realRewardedAd() {
  *  실제 배너 광고 코드는 여기에 넣으세요. 예) el.innerHTML = '<ins class="adsbygoogle" ...></ins>'; (window.adsbygoogle||[]).push({}); */
 export function showBanner(el) {
   if (!el || el.classList.contains("on")) return;
-  if (!el.dataset.filled) { el.innerHTML = `<div class="banner-placeholder">광고 자리 (배너)</div>`; el.dataset.filled = "1"; }
+  if (!el.dataset.filled) {
+    const c = CONFIG.COUPANG_BANNER || {}, ok = /^https:\/\/ads-partners\.coupang\.com\//.test(c.src || ""); // 쿠팡 광고 주소만 받음
+    el.innerHTML = ok
+      ? `<div class="banner-note"><b class="ad-tag">광고</b>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다</div><iframe class="banner-frame" src="${c.src.replace(/"/g, "&quot;")}" width="${+c.w || 320}" height="${+c.h || 50}" style="--bw:${+c.w || 320};--bh:${+c.h || 50}" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 광고"></iframe>`
+      : `<div class="banner-placeholder">광고 자리 (배너)</div>`;
+    el.dataset.filled = "1";
+  }
   el.classList.add("on");
 }
 export function hideBanner(el) { if (el) el.classList.remove("on"); }

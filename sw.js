@@ -1,6 +1,6 @@
 // 오프라인에서도 열리도록 앱 파일을 저장해 두는 서비스 워커
 // 앱을 고쳐 올릴 때는 아래 VERSION 숫자를 바꿔 주세요 (예: v2). 그래야 휴대폰이 새 파일을 받아요.
-const VERSION = "bokhalmae-v89";
+const VERSION = "bokhalmae-v90";
 const CORE = ["./", "index.html", "config.js", "css/style.css", "manifest.webmanifest",
   "js/app.js", "js/store.js", "js/comfort.js", "js/wish.js", "js/ads.js", "js/assets.js", "js/share.js", "js/nudge.js", "js/today.js", "js/persona.js", "js/samsin.js", "js/install.js", "js/zoom.js",
   "engine/fortune-engine.js", "engine/fortune-data.js", "engine/fortune-data-more.js", "engine/saju.js", "engine/lotto.js", "engine/fortune-data-saju.js", "engine/fortune-data-period.js", "engine/fortune-data-compat.js"];
