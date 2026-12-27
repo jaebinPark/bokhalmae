@@ -454,34 +454,44 @@ document.getElementById("app").addEventListener("click", e => {
 });
 // 휴대폰 뒤로 가기: 맨 위 창을 닫음. 아무것도 없으면 나갈지 물음
 // 브라우저는 사람이 누르지 않았을 때 만든 기록을 뒤로 가기에서 건너뛰어 버림(바로 나가짐) →
-// 막이 기록은 누르기·글쇠를 누른 순간에만 만들고, 뒤로 가기로 써 버리면 다음 누를 때 다시 만듦
-let guardArmed = false, leaving = false;
-function guard(force = false) {
-  if (guardArmed) return;
+// 막이 기록은 누르기·글쇠를 누른 순간에만 두 칸까지 쌓고(안드로이드 크롬은 누르지 않고 만든 기록 때문에 그 아래 기록까지 건너뜀),
+// 뒤로 가기로 한 칸 쓰면 다음 누를 때 다시 채움. 누르지 않고 연달아 뒤로 가도 두 번까지는 앱 안에서 처리됨
+const GUARD_MAX = 2;
+let guardDepth = 0, leaving = false; // guardDepth: 바탕 기록 위에 쌓인 막이 기록 수
+function guard() {
   const ua = navigator.userActivation;
-  if (!force && ua && !ua.isActive) return; // 다음 누를 때 만듦
-  history.pushState({ guard: 1 }, ""); guardArmed = true;
+  if (ua && !ua.isActive) return; // 누른 순간이 아니면 만들지 않음 (다음 누를 때 채움)
+  while (guardDepth < GUARD_MAX) { guardDepth++; history.pushState({ guard: guardDepth }, ""); }
 }
 for (const t of ["click", "keydown", "touchend"]) document.addEventListener(t, () => { if (!leaving) guard(); }, true);
-/** 정말 나가기: 막이 기록이 있으면 그것까지 건너뜀 */
+/** 정말 나가기: 막이 기록을 거둬 바탕 기록으로 내려간 뒤 한 번 더 뒤로.
+ *  앞선 페이지가 없으면(홈 화면 아이콘·새 탭으로 연 경우) 그대로 남으니, 휴대폰 뒤로 가기를 한 번 더 누르라고 알림 */
 function leave() {
-  leaving = true; history.go(guardArmed ? -2 : -1);
-  setTimeout(() => { leaving = false; guardArmed = false; }, 1500); // 같은 앱 기록에 내려앉아 안 나가졌으면 다시 지킴
+  leaving = true;
+  const n = guardDepth; guardDepth = 0;
+  let timer = 0;
+  const done = () => { // 아직 이 페이지에 남아 있으면 지금 기록 위치를 다시 읽고 지키기를 되살림
+    clearTimeout(timer); removeEventListener("popstate", out);
+    leaving = false; guardDepth = history.state && history.state.guard || 0;
+    if (!guardDepth) toast("휴대폰 뒤로 가기를 한 번 더 누르면 나가진단다");
+  };
+  function out() { removeEventListener("popstate", out); history.back(); clearTimeout(timer); timer = setTimeout(done, 800); }
+  timer = setTimeout(done, 1500); // 기록 이동이 안 되었을 때를 대비
+  if (n > 0) { addEventListener("popstate", out); history.go(-n); } else out();
 }
 window.addEventListener("popstate", async e => {
   if (leaving) return;
-  if (e.state && e.state.guard) { guardArmed = true; return; } // 앞으로 가기로 막이 기록에 돌아옴: 그대로 둠
-  guardArmed = false; // 막이 기록을 뒤로 가기가 써 버림
-  if (backAsking) { guard(true); return; } // 묻는 창이 떠 있는 동안 또 뒤로 가면 창을 겹쳐 띄우지 않음
+  const d = e.state && e.state.guard || 0;
+  if (d > guardDepth) { guardDepth = d; return; } // 앞으로 가기로 막이 기록에 돌아옴: 그대로 둠
+  guardDepth = d; // 뒤로 가기가 막이 기록을 한 칸 씀
+  if (backAsking) return; // 묻는 창이 떠 있는 동안 또 뒤로 가면 창을 겹쳐 띄우지 않음
   const top = stack[stack.length - 1];
   if (top) {
-    guard(true); // 누르지 않았어도 다시 만들어 둠 (받아 주는 브라우저에서는 연달아 뒤로 가도 안 나가짐)
     if (top.locked) return;
     if (top.confirm) { if (await askBack(top.confirm, "내려놓고 가기", "계속 고르기")) closeLayer(top); return; }
     closeLayer(top);
     return;
   }
-  guard(true); // 묻는 동안 또 뒤로 가도 나가지지 않게 (나가기는 '나가기' 단추로)
   if (current === "scr-room" && canNudge()) return exitNudge();
   if (await askBack("오늘은 그만 가겠느냐?", "나가기", "더 있기")) leave();
   else guard();
@@ -564,7 +574,7 @@ function start() {
   setTimeout(warmUp, s.profile ? 1500 : 4000); // 나머지는 첫 화면이 먼저 뜬 뒤에 (처음 온 사람은 이름 적는 화면에서 바로 시작)
   if (s.settings.test) document.title = "[테스트] " + CONFIG.APP_NAME;
   // 새로고침했을 때 이미 막이 기록 위라면 그 아래가 바탕 기록이니 그대로 씀 (바탕이 둘 생기지 않게)
-  if (history.state && history.state.guard) guardArmed = true;
+  if (history.state && history.state.guard) guardDepth = history.state.guard;
   else { history.replaceState({ base: 1 }, ""); guard(); }
   // 늦은 밤 기록 (하루 한 번)
   const h = hourKST(), c = CONFIG.COMFORT.E_night;
