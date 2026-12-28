@@ -247,6 +247,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fake-ad-close { background: none; border: 1px solid #666; color: #aaa; border-radius: 6px; padding: 6px 14px; }
 
 /* 오늘의 세 가지 */
+/* 첫 홈 안내 (2026-12-28): 어두운 막 위에 누르는 자리마다 점선 네모 + 설명 */
+.coach { position: absolute; inset: 0; z-index: 25; background: rgba(0,0,0,.62); animation: fadeIn .3s; font-family: var(--sans); color: #fff3dc; }
+.coach-box { position: absolute; border: 2px dashed rgba(255,236,200,.95); border-radius: 10px; }
+.coach-label { position: absolute; bottom: calc(100% + .35em); left: 0; white-space: nowrap; font-size: .78em; font-weight: 700; background: rgba(40,24,14,.88); border: 1px solid rgba(255,220,160,.55); border-radius: 6px; padding: .2em .55em; }
+.coach-label.right { left: auto; right: 0; }
+.coach-label.mid { left: 50%; transform: translateX(-50%); }
+.coach-title { position: absolute; top: 13%; left: 0; right: 0; margin: 0; text-align: center; font-size: 1.05em; font-weight: 700; }
+.coach-hint { position: absolute; bottom: calc(3% + env(safe-area-inset-bottom)); left: 0; right: 0; margin: 0; text-align: center; font-size: .72em; color: rgba(255,243,220,.8); }
+/* 바탕화면 바로가기 글씨 버튼 (홈 맨 아래) */
+.install-bar { position: absolute; left: 0; right: 0; top: 36%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .3em; font-family: var(--sans); pointer-events: none; } /* 할매 가운데에 크게 (2026-12-28 사용자 요청) */
+.install-bar[hidden] { display: none; }
+.install-bar button { pointer-events: auto; }
+#installGo { border: 2px solid rgba(255,220,160,.85); background: rgba(60,36,20,.9); color: #ffe7b8; border-radius: 14px; font-size: 1em; font-weight: 700; padding: .65em 1.2em; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+#installHide { border: 0; background: rgba(0,0,0,.45); color: rgba(255,231,184,.9); border-radius: 999px; font-size: .7em; text-decoration: underline; padding: .3em .8em; }
+.install-bar.pulse #installGo { animation: installPulse 1.2s ease-in-out 3; }
+@keyframes installPulse { 50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(255,220,160,.25); } }
 .three-btn { position: absolute; top: 6.4%; left: 3%; border: 1px solid rgba(255,220,160,.35); background: rgba(60,36,20,.75); color: #ffe7b8; border-radius: 6px; font-size: .62em; font-family: var(--sans); padding: .25em .6em; }
 .three-btn b { color: #ffd36b; }
 .three-btn.done { background: rgba(143,42,30,.85); }
@@ -513,6 +529,11 @@ video.vwait { opacity: 0 !important; }
 .five .el i b { display: block; height: 100%; border-radius: 7px; }
 .five .el em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
 .el-木 i b { background: #5f8a4a; } .el-火 i b { background: #c0503a; } .el-土 i b { background: #b58a3c; } .el-金 i b { background: #8f8f8f; } .el-水 i b { background: #3f6d9a; }
+/* 어두운 모드: 막대는 더 밝은 색, 막대 뒤 빈 칸은 풀이 글자와 같은 크림색 (2026-12-28) */
+@media (prefers-color-scheme: dark) {
+  .five .el i { background: var(--ink); }
+  .el-木 i b { background: #7fd45e; } .el-火 i b { background: #ff6f4f; } .el-土 i b { background: #ffbf3c; } .el-金 i b { background: #8fa5bd; } .el-水 i b { background: #4fa8ff; }
+}
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .6em; margin: .5em 0; }
 .pair > div { border: 1px solid var(--line); border-radius: 12px; padding: .6em .8em; background: var(--card); font-size: .95em; }
 .pair b { display: block; font: .8em var(--sans); color: var(--red); margin-bottom: .2em; }

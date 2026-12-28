@@ -25,7 +25,7 @@ export function onInstalled(reward) {
 export function canAskInstall({ crisis = false } = {}) {
   if (crisis || isStandalone() || !isMobile) return false;
   const i = st(), t = today(), C = CONFIG.INSTALL;
-  if (i.done || i.asks >= C.MAX_ASKS || i.lastAsk === t) return false;
+  if (i.done || i.barHidden || i.asks >= C.MAX_ASKS || i.lastAsk === t) return false; // barHidden: 홈 버튼에서 "이미 만들었어요"를 누름
   if (i.nextAsk && t < i.nextAsk) return false;
   return true;
 }

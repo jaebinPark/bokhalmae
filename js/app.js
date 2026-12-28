@@ -102,8 +102,9 @@ function show(id) {
     if (id !== "scr-room") { roomVid.pause(); loopEls.forEach(v => v.pause()); }
     else if (roomPhase === "entry") roomVid.play().catch(() => {});
     else if (roomPhase === "loop" && loopActive) loopActive.play().catch(() => {});
-    if (id === "scr-room") startFlicker();
+    if (id === "scr-room") { startFlicker(); rewatchRoom(); }
   }
+  if (id === "scr-room" && S().install && S().install.owed) setTimeout(installThanks, 600); // 풀이 화면에서 설치했으면 홈에 돌아와서 초를 줌
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && current === "scr-room" && roomVid) startFlicker(); });
 // 홈 영상은 두 가지
@@ -377,8 +378,45 @@ function keepRoomPlaying(v) {
   const mine = (v === roomVid && roomPhase === "entry") || (v === loopActive && roomPhase === "loop");
   if (mine) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && roomVid) setTimeout(() => keepRoomPlaying(roomPhase === "entry" ? roomVid : loopActive), 150); });
-window.addEventListener("pageshow", () => { if (roomVid) keepRoomPlaying(roomPhase === "entry" ? roomVid : loopActive); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && roomVid) { setTimeout(() => keepRoomPlaying(roomPhase === "entry" ? roomVid : loopActive), 150); rewatchRoom(); } });
+window.addEventListener("pageshow", () => { if (roomVid) { keepRoomPlaying(roomPhase === "entry" ? roomVid : loopActive); rewatchRoom(); } });
+// 홈 영상 지킴이 (2026-12-28): 휴대폰에서 오래 켜 두었다 돌아오거나 풀이를 오래 보다 오면 홈 영상이 멈춰 있을 때가 있었음
+// (숨어 있는 동안 영상이 끝나 버림 · 다음 영상 재생을 휴대폰이 막음 · 오래 멈춘 영상을 휴대폰이 내려놓음 등 이벤트가 안 오는 경우)
+// → 홈이 보이는 동안 2초마다 지금 영상의 재생 시간이 흐르는지 봄. 안 흐르면 ① 다시 틀기(2번) ② 같은 자리부터 다시 받기 ③ 그래도 안 되면 다음 영상으로
+let watchT = -1, watchBad = 0;
+const roomNow = () => roomPhase === "entry" ? roomVid : roomPhase === "loop" ? loopActive : null;
+const playOrMute = v => v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+function rewatchRoom() { watchT = -1; watchBad = 0; setTimeout(checkRoomVideo, 400); }
+// 반복 영상 하나를 건너뛰고 다른 자리의 영상으로 넘어감 (다른 자리가 망가졌으면 새 영상을 넣어서)
+function skipRoomLoop() {
+  const cur = loopActive, next = loopEls[0] === cur ? loopEls[1] : loopEls[0];
+  cur.handed = true; cur.pause();
+  if (!next.currentSrc || next.error) loadLoop(next, pickLoopAfter(loopList, cur.dataset.file));
+  else if (next.currentTime > 0) next.currentTime = 0;
+  next.handed = false;
+  showLoop(next, cur);
+}
+function forceNextRoom(v) {
+  watchBad = 0; watchT = -1;
+  if (roomPhase === "entry") { v.handed = true; goRoomLoop(true); }
+  else if (roomPhase === "loop" && loopEls.length) skipRoomLoop();
+}
+function checkRoomVideo() {
+  if (!roomVid || current !== "scr-room" || document.hidden) return;
+  const v = roomNow(); if (!v) return;
+  if (v.ended) { // 끝났는데 다음으로 안 넘어감 (hold 영상은 멈춰 있는 시간만큼 기다려 줌)
+    if (v.hold != null && ++watchBad * 2 < v.hold + 4) return;
+    return forceNextRoom(v);
+  }
+  const t = v.currentTime;
+  if (!v.paused && t !== watchT) { watchT = t; watchBad = 0; return; } // 잘 흐르는 중
+  watchT = t; watchBad++;
+  const patient = !v.error && v.networkState === 2 ? 5 : 0; // 아직 받는 중이면(느린 인터넷) 10초 더 기다려 줌 → 받다 말고 처음부터 다시 받는 일이 없게
+  if (watchBad <= 2 + patient) playOrMute(v);
+  else if (watchBad === 3 + patient) { v.load(); seekTo(v, t); playOrMute(v); }
+  else if (watchBad >= 5 + patient) forceNextRoom(v);
+}
+setInterval(checkRoomVideo, 2000);
 // 설정에서 소리를 켜고 끌 때 홈 영상에도 바로 반영
 function applyRoomSound() {
   const on = roomSound();
@@ -582,7 +620,7 @@ function start() {
   if (s.door.date !== t || !s.profile) doorScreen();
   else enterRoom({});
   // 바로가기를 깔았거나 바로가기로 처음 열었을 때 초 하나 (한 번만)
-  onInstalled(() => { pendingInstallThanks = true; setTimeout(installThanks, 1500); });
+  onInstalled(() => { installState().owed = true; save(); pendingInstallThanks = true; showInstallBar(); setTimeout(installThanks, 1500); });
 }
 
 // ② 문 화면 (하루 한 번)
@@ -736,6 +774,7 @@ async function enterRoom({ fromDoor, prevVisit, first }) {
   const at = fromDoor ? attendance() : { msgs: [], ev: [] };
   if (fromDoor) { s.lastVisit = t; save(); }
   await renderRoom();
+  if (!s.coachDone) maybeCoach(); // 처음 홈에 왔을 때 한 번: 누르는 자리 안내
   const lines = [];
   if (first) { const { welcome } = await engine(); lines.push(welcome(s.profile.name).lines.join(" ")); }
   else if (fromDoor) {
@@ -797,7 +836,61 @@ async function renderRoom() {
   $("#threeBtn").innerHTML = `오늘의 세 가지 <b>${nDone}/3</b>`;
   $("#threeBtn").classList.toggle("done", nDone === 3);
   box.querySelectorAll(".sign").forEach(b => { const v = s.views[b.dataset.type]; b.classList.toggle("seen", !!v && v.key === viewKey(b.dataset.type)); });
+  showInstallBar();
   await renderLight();
+}
+
+// ---------- 첫 홈 안내 (2026-12-28) ----------
+// 처음 홈에 들어와 입장 영상이 끝나고 아무 창도 없을 때 한 번: 어두운 막 위에 촛불·봉투·팻말 자리를 점선 네모로 묶어 설명
+// 아무 데나 누르거나 뒤로 가기를 누르면 닫힘 (막이 화면 전체를 덮어서, 닫으려고 누른 손가락이 뒤의 버튼을 누르지 않음)
+// 닫으면 바탕화면 바로가기 글씨 버튼을 반짝여 알려 줌. 설정의 "홈 안내 다시 보기"로 다시 볼 수 있음
+let coachOn = false, coachWaiting = false;
+async function maybeCoach() {
+  if (coachWaiting) return;
+  coachWaiting = true;
+  try {
+    for (let i = 0; i < 180; i++) { // 1분 반까지 기다림 (그동안 못 띄우면 다음에 홈에 올 때)
+      await sleep(500);
+      if (S().coachDone || coachOn) return;
+      const room = $("#scr-room");
+      if (roomPhase === "entry" || room.classList.contains("signs-wait") || !$("#pickLayer").hidden || !roomIdle()) continue;
+      await sleep(900);
+      if (roomPhase !== "entry" && $("#pickLayer").hidden && roomIdle() && !S().coachDone && !coachOn) return showCoach();
+    }
+  } finally { coachWaiting = false; }
+}
+function showCoach() {
+  const lay = $("#layers"), base = $("#stage").getBoundingClientRect(); // #layers는 높이가 없는 자리라 무대 크기로 잼
+  if (!base.width) return;
+  const box = (el, label, cls) => {
+    const r = el.getBoundingClientRect(), pct = (v, w) => (v / w * 100).toFixed(2) + "%";
+    return `<div class="coach-box" style="left:${pct(r.left - base.left, base.width)};top:${pct(r.top - base.top, base.height)};width:${pct(r.width, base.width)};height:${pct(r.height, base.height)}"><span class="coach-label ${cls}">${label}</span></div>`;
+  };
+  const back = document.createElement("div");
+  back.className = "coach";
+  back.innerHTML = `<p class="coach-title">할미 방 둘러보기</p>${box($("#candleDesk"), "로또 · 소원빌기 · 초 밝히기", "")}${box($("#envelope"), "액운을 털어놓는 곳", "right")}${box($("#signs"), "운세 보기", "mid")}<p class="coach-hint">아무 데나 누르면 닫혀요</p>`;
+  lay.appendChild(back);
+  coachOn = true;
+  const layer = pushLayer({ el: back, cleanup: () => { back.remove(); coachOn = false; S().coachDone = true; save(); showInstallBar(true); } });
+  back.addEventListener("click", e => { e.stopPropagation(); closeLayer(layer); });
+}
+// ---------- 바탕화면 바로가기 글씨 버튼 ----------
+// 바로가기로 연 게 아니면(인터넷 창으로 열면) 홈에 늘 보임. 설치를 마치거나 "이미 만들었어요"를 누르면 숨김
+// (인터넷 창에서는 바로가기가 이미 있는지 휴대폰이 알려 주지 않아서 "이미 만들었어요"를 둠)
+const installState = () => S().install || (S().install = { done: false, rewarded: false, asks: 0, lastAsk: null, nextAsk: null });
+function showInstallBar(pulse) {
+  const bar = $("#installBar"); if (!bar) return;
+  const i = installState(), on = !!S().coachDone && !isStandalone() && !i.done && !i.barHidden;
+  bar.hidden = !on;
+  if (on && pulse) { bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse"); }
+  if (bar.dataset.bound) return;
+  bar.dataset.bound = "1";
+  $("#installGo").onclick = async () => {
+    const r = await doInstall();
+    if (r === "accepted") rewardInstall();
+    else if (r !== "dismissed") installGuide(r === "guide-ios");
+  };
+  $("#installHide").onclick = () => { installState().barHidden = true; save(); showInstallBar(); toast("바로가기는 설정에서도 걸 수 있단다"); };
 }
 
 // 제사상과 방 밝기
@@ -826,7 +919,7 @@ function viewKey(type) {
 async function onSign(type) {
   const s = S(), v = s.views[type], g = SIGN[type];
   vibrate(15);
-  // 궁합·친구운세는 이미 봤어도 다시 들어오면 바로 입력 창. 새 풀이가 나오면 앞의 것을 바꿔 끼움 (입력을 그만두면 앞의 것 그대로, 보관함에는 모두 남음)
+  // 궁합·친구운세는 이미 봤어도 다시 들어오면 바로 입력 창. 새 풀이가 나오면 앞의 것을 바꿔 끼움 (입력을 그만두면 앞의 것 그대로)
   if (type === "compat" || type === "friend") return startFlow(type);
   if (v && v.key === viewKey(type)) {
     if (type === "saju") {
@@ -987,7 +1080,6 @@ async function compute(type, picks, ctx) {
   }
   const v = { id: type + ":" + Date.now().toString(36) + Math.floor(rand() * 1e6).toString(36), type, key: vkey, nth, reroll, date: t, result, extra: { friend: ctx.friend ? ctx.friend.name : null, partner: ctx.partner ? ctx.partner.name : null } };
   s.views[type] = v;
-  s.archive.unshift(v); s.archive = s.archive.slice(0, 30);
   s.recent = s.recent.concat(result.usedPhrases || []).slice(-300);
   save();
   // 발걸음 기록
@@ -1458,9 +1550,7 @@ function safety() { return showComfort(pickComfort("Z")); }
 // =====================================================================
 function envelope() {
   const m = modal(`<p class="small" style="text-align:center">厄運奉投 · 액막이 복채</p><h2>액운을 털어놓는 봉투</h2>
-    <p class="say">"살다 보면 몸과 마음에 무거운 것이 쌓이는 법이지."</p>
-    <p class="say">"이곳에 털어놓고 가고 싶은 만큼, 네 마음이 허락하는 만큼만 넣고 가거라."</p>
-    <p class="say">"많고 적음은 중요하지 않으니, 마음에 부담을 두지는 말거라."</p>
+    <p class="say">"털어놓고 싶은 만큼 모두 털어 놓거라."</p>
     <button class="btn main block" id="ePay">복채 넣기 (카카오페이)</button>
     <p class="small" style="text-align:center;margin-top:.7em">자율 후원 · 송금 여부와 금액은 자유롭게 정할 수 있으며 운세 이용에 영향을 주지 않습니다. 액운 제거 효과를 보장하지 않습니다.</p>`, { cls: "paper" });
   findAsset("hanji-bg").then(u => { if (u) m.box.style.backgroundImage = `url("${u}")`; });
@@ -1479,9 +1569,9 @@ function settings() {
   // 2026-12-27: 할매 대사 대신 할매 인스타그램 (동그란 얼굴 + 계정, 누르면 인스타그램으로)
   const m = modal(`<h2>설정</h2><a class="insta-card" href="https://www.instagram.com/${CONFIG.INSTAGRAM}/" target="_blank" rel="noopener"><span class="insta-face"></span><span class="insta-id">@${esc(CONFIG.INSTAGRAM)}</span></a><ul class="list">
       <li><button data-a="profile">내 정보 고치기</button>›</li>
-      <li><button data-a="archive">보관함 (지난 풀이)</button>›</li>
       <li><button data-a="wishbook">소원첩 · 할매가 해 준 말</button>›</li>
       <li><button data-a="calendar">출석 달력</button>›</li>
+      <li><button data-a="coach">홈 안내 다시 보기</button>›</li>
     </ul>
     <label class="toggle">소리 <input type="checkbox" data-t="sound" ${s.settings.sound ? "checked" : ""}></label>
     <label class="toggle">진동 <input type="checkbox" data-t="vibrate" ${s.settings.vibrate ? "checked" : ""}></label>
@@ -1508,7 +1598,7 @@ function settings() {
   });
   b.querySelector("#sleepMin").onchange = e => { s.settings.sleepMin = Number(e.target.value); save(); };
   b.querySelector("#ver").onclick = () => { if (++versionTaps >= 7) { versionTaps = 0; s.settings.test = true; save(); m.close(); toast("테스트 모드를 켰어요"); settings(); } };
-  b.querySelectorAll("[data-a]").forEach(x => x.onclick = () => ({ profile: editProfile, archive, wishbook, calendar, about, install: installFromSettings })[x.dataset.a]());
+  b.querySelectorAll("[data-a]").forEach(x => x.onclick = () => ({ profile: editProfile, wishbook, calendar, about, install: installFromSettings, coach: coachAgain })[x.dataset.a]());
   bindResetButton(b.querySelector("#btnReset"));
   b.querySelectorAll("[data-x]").forEach(x => x.onclick = async () => {
     const k = x.dataset.x;
@@ -1541,11 +1631,8 @@ function editProfile() {
   const m = modal(`<h2>내 정보 고치기</h2>${formHtml({ values: S().profile, submit: "고치기" })}`);
   bindForm(m.box, p => { const s = S(); s.profile = p; save(); m.close(); toast("새로 적어 두었느니라"); });
 }
-function archive() {
-  const list = S().archive;
-  const m = modal(`<h2>보관함</h2>${list.length ? `<ul class="list">${list.map((v, i) => `<li><button data-i="${i}">${esc(SIGN[v.type].label)}${v.extra && v.extra.friend ? " · " + esc(v.extra.friend) : v.extra && v.extra.partner ? " · " + esc(v.extra.partner) : ""}<br><span class="small">${fmtDate(v.date)} · ${esc((v.type === "saju" ? v.result.yearFortune.grade.label : v.result.grade.label) || "")}</span></button>›</li>`).join("")}</ul>` : `<p class="say" style="text-align:center">아직 본 풀이가 없구나.</p>`}`);
-  m.box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { closeAll(); showResult(list[+b.dataset.i]); });
-}
+// 보관함은 2026-12-28에 없앰: 예전에 쌓인 지난 풀이 목록은 앱을 열 때 조용히 비움 (오늘 본 운세·사주 다시 보기는 views에 따로 있어 그대로)
+if (S().archive && S().archive.length) { S().archive = []; save(); }
 function wishbook() {
   const s = S();
   // 할미의 비밀은 처음 하나를 겪기 전까지 탭째 숨김
@@ -1588,7 +1675,7 @@ function about() {
     <p>풀이 화면 맨 아래에는 쿠팡 파트너스 광고가 있어요. 광고를 눌러 구매하면 복할매 점방이 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받아요. 사는 분이 내는 값은 똑같아요.</p>
     <p class="small">마음이 많이 힘들 때는 자살예방 상담전화 109(24시간)에서 언제든 이야기를 들어 줘요.</p>`);
 }
-// 모든 기록 지우기: 짧게 누르면 보관함·소원첩만, 7초 누르고 있으면(숨긴 테스트 기능) 전부 지우고 처음부터
+// 모든 기록 지우기: 짧게 누르면 소원첩만, 7초 누르고 있으면(숨긴 테스트 기능) 전부 지우고 처음부터
 const RESET_HOLD_MS = 7000;
 function bindResetButton(btn) {
   if (!btn) return;
@@ -1600,7 +1687,7 @@ function bindResetButton(btn) {
   btn.addEventListener("contextmenu", e => e.preventDefault()); // 길게 누를 때 휴대폰 메뉴가 뜨지 않게
 }
 async function clearRecords() {
-  if (!(await confirmBox("지난 풀이와 소원첩을 지울까? 초와 오늘 본 운세는 그대로란다.", "지우기", "그만두기"))) return;
+  if (!(await confirmBox("소원첩을 지울까? 초와 오늘 본 운세는 그대로란다.", "지우기", "그만두기"))) return;
   const s = S();
   s.archive = []; s.wishes = [];
   if (s.comfort) s.comfort.said = [];
@@ -1962,9 +2049,18 @@ async function burnScene(kind, n = 1, line = "") {
 
 // ---------- 바탕화면 바로가기 ----------
 let pendingInstallThanks = false;
+// 설치 창에서 "설치"를 누른 경우: 보상은 한 번만 (뒤이어 오는 appinstalled 신호에서 또 주지 않게 rewarded를 먼저 적음)
+function rewardInstall() {
+  const i = installState();
+  showInstallBar(); // 설치를 마쳤으니 홈 버튼 숨김 (보상과 상관없이 늘)
+  if (i.rewarded) return;
+  i.rewarded = true; i.owed = true; save(); // owed: 아직 못 준 초 (홈에 오면 줌, 새로고침해도 남음)
+  pendingInstallThanks = true; installThanks();
+}
 async function installThanks() {
-  if (!pendingInstallThanks || current !== "scr-room") return;
-  pendingInstallThanks = false;
+  const i = installState();
+  if (!(pendingInstallThanks || i.owed) || current !== "scr-room") return;
+  pendingInstallThanks = false; i.owed = false; // gainLanterns가 초와 함께 저장함
   await gainLanterns(CONFIG.INSTALL.REWARD_LANTERNS, "문 앞에 바로가기를 걸어 두었구나! 이제 언제든 바로 오너라. 고마운 마음에 초 하나 달아 주마.");
 }
 async function askInstall() {
@@ -1974,15 +2070,16 @@ async function askInstall() {
   m.box.querySelector("#iOk").onclick = async () => {
     markAsked(false); m.close();
     const r = await doInstall();
-    if (r === "accepted") { pendingInstallThanks = true; installThanks(); }
+    if (r === "accepted") rewardInstall();
     else if (r === "dismissed") toast("마음이 바뀌면 설정에서 다시 걸 수 있단다");
     else installGuide(r === "guide-ios");
   };
 }
+async function coachAgain() { closeAll(); await sleep(250); if (current === "scr-room" && !coachOn) showCoach(); }
 async function installFromSettings() {
   closeAll(); await sleep(200);
   const r = await doInstall();
-  if (r === "accepted") { pendingInstallThanks = true; installThanks(); }
+  if (r === "accepted") rewardInstall();
   else if (r !== "dismissed") installGuide(r === "guide-ios");
 }
 function installGuide(ios) {
@@ -2012,7 +2109,7 @@ async function nextYear(sajuView, mode, type = "nextyear") {
 }
 function hanjiEnd(v, fresh) {
   const s = S(), t = today(), parts = [];
-  if (v.type === "saju" && v.key === viewKey("saju")) { // 지난해 사주(보관함)에서는 미리 보기 버튼 없음
+  if (v.type === "saju" && v.key === viewKey("saju")) { // 지난해 사주에서는 미리 보기 버튼 없음
     const nv = s.views.nextyear, seen = nv && nv.key === v.key;
     parts.push(`<div class="next-year"><p>내년 길이 궁금하다면 촛불로 미리 비춰 보거라.</p><button class="btn main block" data-next="${seen ? "read" : "open"}" data-off="1">${seen ? "내년 운 다시 읽기" : `내년 운 미리 보기 · 초 ${NEXT_COST}개`}</button></div>`);
   }
