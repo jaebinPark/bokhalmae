@@ -1589,7 +1589,7 @@ function settings() {
       <div class="row2"><button class="btn" data-x="install">바로가기 권하기 보기</button><button class="btn" data-x="off">테스트 끄기</button></div>
       <label class="small">날짜 바꾸기 <input type="date" id="fakeDate" value="${s.settings.fakeDate || today()}"></label>
       <label class="small">시각 바꾸기 <input type="time" id="fakeTime" value="${s.settings.fakeTime || ""}"> <button class="btn small-btn" data-x="timeoff">시각 되돌리기</button></label></div>` : ""}
-    <p class="small" style="text-align:center" id="ver">${CONFIG.APP_NAME} ${CONFIG.VERSION}</p>`);
+    <p class="small" style="text-align:center" id="ver">${CONFIG.APP_NAME} ${CONFIG.VERSION} · 앱 ${esc(CONFIG.BUILD || "")} · 화면 ${esc(getComputedStyle(document.documentElement).getPropertyValue("--build").replace(/["\s]/g, "") || "?")} · ${matchMedia("(prefers-color-scheme: dark)").matches ? "어두운 모드" : "밝은 모드"}</p>`);
   const b = m.box;
   findAsset("halmae-face").then(u => { const f = b.querySelector(".insta-face"); if (f && u) f.style.backgroundImage = `url("${u}")`; });
   b.querySelectorAll("[data-t]").forEach(i => i.onchange = () => {
@@ -2224,5 +2224,24 @@ function threeScroll() {
   addEventListener("focusout", () => setTimeout(upd, 400)); // 키보드가 내려간 뒤 다시 잼
 })();
 initZoom(); // 화면 확대 막기 + 결과 글만 두 손가락으로 글자 크기 (js/zoom.js)
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// 오프라인 저장(서비스 워커) + 새 버전 알림 (2026-12-28)
+// - 앱을 다시 볼 때 30분에 한 번 새 버전이 있는지 확인
+// - 새 버전이 실제로 넘겨받으면(이미 쓰던 앱일 때만) "새 버전이 왔어요 · 새로 열기"를 띄움. 저절로 새로고침하지 않음(쓰던 것이 날아가지 않게)
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  let hadCtl = !!navigator.serviceWorker.controller; // 처음 설치로 넘겨받을 때는 알림 없이 건너뜀
+  let lastCheck = Date.now(), noted = false;
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastCheck > 30 * 60e3) { lastCheck = Date.now(); reg.update().catch(() => {}); } });
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadCtl) { hadCtl = true; return; }
+    if (noted) return;
+    noted = true;
+    const n = document.createElement("div");
+    n.className = "update-note";
+    n.innerHTML = `<span>새 버전이 왔어요</span><button>새로 열기</button>`;
+    n.querySelector("button").onclick = () => location.reload();
+    $("#stage").appendChild(n);
+  });
+}
 start();
