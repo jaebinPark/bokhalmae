@@ -1550,7 +1550,7 @@ function safety() { return showComfort(pickComfort("Z")); }
 // =====================================================================
 function envelope() {
   const m = modal(`<p class="small" style="text-align:center">厄運奉投 · 액막이 복채</p><h2>액운을 털어놓는 봉투</h2>
-    <p class="say">"털어놓고 싶은 만큼 모두 털어 놓거라."</p>
+    <p class="say env-say">"털어놓고 싶은 만큼 모두 털어 놓거라."</p>
     <button class="btn main block" id="ePay">복채 넣기 (카카오페이)</button>
     <p class="small" style="text-align:center;margin-top:.7em">자율 후원 · 송금 여부와 금액은 자유롭게 정할 수 있으며 운세 이용에 영향을 주지 않습니다. 액운 제거 효과를 보장하지 않습니다.</p>`, { cls: "paper" });
   findAsset("hanji-bg").then(u => { if (u) m.box.style.backgroundImage = `url("${u}")`; });
