@@ -1,6 +1,6 @@
 /* 복할매 점방 — 화면은 세로 9:16 무대 위에 %로 배치 */
 :root {
-  --build: "v94"; /* 올릴 때마다 config.js BUILD와 같이 (설정 맨 아래에 "화면 v93"으로 보임 → 휴대폰이 새 화면 파일을 받았는지 확인) */
+  --build: "v95"; /* 올릴 때마다 config.js BUILD와 같이 (설정 맨 아래에 "화면 v93"으로 보임 → 휴대폰이 새 화면 파일을 받았는지 확인) */
   /* 샘플 디자인(2026-12-10): 밝을 때 한지색, 휴대폰이 어두운 모드면 짙은 밤색. --card는 칸·단추 바탕, --line은 선 */
   --ink: #3b2414; --muted: #7a5b40; --paper: #f1e4c6; --paper2: #e6d3aa; --card: #f6ecd4; --line: #d6c095; --red: #8f2a1e; --gold: #d9a441; --on-red: #fff6e8;
   --night: #1c120c; --wood: #5a3a22;
@@ -531,14 +531,17 @@ video.vwait { opacity: 0 !important; }
 .saju2 .say::before { content: "할매"; display: block; font: 700 .8em var(--sans); color: var(--red); margin-bottom: .2em; }
 .five { display: grid; gap: .45em; margin: .7em 0; }
 .five .el { display: grid; grid-template-columns: 4.2em 1fr 1.6em; gap: .5em; align-items: center; font-size: .92em; }
-.five .el i { display: block; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden; }
-.five .el i b { display: block; height: 100%; border-radius: 7px; }
+/* 막대는 배경색 대신 글자(█)로 칠함: 삼성 인터넷 "어두운 모드"가 밝은 배경색을 억지로 어둡게 바꿔서(2026-12-28 휴대폰 캡처), 글자색은 그대로 두는 점을 이용 */
+.five .el i { display: block; position: relative; height: 14px; border-radius: 7px; overflow: hidden; --trk: #e3d1a8; /* 겹친 글자에 줄무늬가 안 생기게 불투명한 색 */ }
+.five .el i b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; overflow: hidden; }
+.five .el i::before, .five .el i b::before { content: "████████████████████████████████████████████████████████████████████████████████████████████████████"; position: absolute; left: 0; top: 50%; transform: translateY(-50%); font: 40px/1 sans-serif; letter-spacing: -.45em; white-space: nowrap; color: var(--trk); pointer-events: none; }
+.five .el i b::before { color: var(--bar); }
 .five .el em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
-.el-木 i b { background: #5f8a4a; } .el-火 i b { background: #c0503a; } .el-土 i b { background: #b58a3c; } .el-金 i b { background: #8f8f8f; } .el-水 i b { background: #3f6d9a; }
-/* 어두운 모드: 막대는 더 밝은 색, 막대 뒤 빈 칸은 풀이 글자와 같은 크림색 (2026-12-28) */
+.el-木 { --bar: #5f8a4a; } .el-火 { --bar: #c0503a; } .el-土 { --bar: #b58a3c; } .el-金 { --bar: #8f8f8f; } .el-水 { --bar: #3f6d9a; }
+/* 어두운 모드: 막대 뒤 칸은 풀이 글자와 같은 밝은 색, 막대는 원래 색보다 밝게 */
 @media (prefers-color-scheme: dark) {
-  .five .el i { background: var(--ink); }
-  .el-木 i b { background: #7fd45e; } .el-火 i b { background: #ff6f4f; } .el-土 i b { background: #ffbf3c; } .el-金 i b { background: #8fa5bd; } .el-水 i b { background: #4fa8ff; }
+  .five .el i { --trk: var(--ink); }
+  .el-木 { --bar: #7fd45e; } .el-火 { --bar: #ff6f4f; } .el-土 { --bar: #ffbf3c; } .el-金 { --bar: #8fa5bd; } .el-水 { --bar: #4fa8ff; }
 }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .6em; margin: .5em 0; }
 .pair > div { border: 1px solid var(--line); border-radius: 12px; padding: .6em .8em; background: var(--card); font-size: .95em; }
