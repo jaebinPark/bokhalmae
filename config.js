@@ -5,7 +5,7 @@ export const CONFIG = {
   APP_NAME: "복할매 점방",
   VERSION: "1.0.0",
   // 올릴 때마다 sw.js의 VERSION과 같이 바꾸기. 그래야 휴대폰이 예전 그림 주소(예: 지난번 패 그림)를 잊고 새 그림을 찾음
-  BUILD: "v98",
+  BUILD: "v99",
   SITE_URL: "https://jaebinpark.github.io/bokhalmae/", // 배포한 앱 주소 (공유할 때 글에 붙음). 비어 있으면 지금 열린 주소
   INSTAGRAM: "bok_halmae", // 설정 화면 맨 위 할매 인스타그램 계정
 
@@ -40,7 +40,7 @@ export const CONFIG = {
     FIRST_DAYS: 3,        // 처음 온 날부터 이 날수 동안은 가리키지 않음
     REST_DAYS: 0,         // [다음에요]·[그냥 갈게요]를 누른 뒤 더 쉴 날수 (0 = 오늘만 쉬고 내일 다시, 1 = 내일도 쉬고 모레 다시)
   },
-  AD_DAILY_LIMIT: 5,      // 하루 광고 한도
+  AD_DAILY_LIMIT: 10,     // 하루 광고 한도 (5→10, 2026-12-29)
   MERGE: 7,               // 초 7개 → 은잔 1개, 은잔 7개 → 금잔 1개
   WISH_MAX_LENGTH: 100,
   SECRET_SCENE: { LINE_SEC: 2.6, LINE_SEC_DANGER: 2, START_LINES: 2, HOLD: 4, REWARD: 3, MUSIC_VOL: 0.3, MUSIC_IN: 4 }, // 할미의 비밀: 한 줄이 올라가는 초, 다 끝난 뒤 닫히기까지 초, 보는 순간 주는 초 수
