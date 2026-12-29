@@ -1,6 +1,6 @@
 /* 복할매 점방 — 화면은 세로 9:16 무대 위에 %로 배치 */
 :root {
-  --build: "v95"; /* 올릴 때마다 config.js BUILD와 같이 (설정 맨 아래에 "화면 v93"으로 보임 → 휴대폰이 새 화면 파일을 받았는지 확인) */
+  --build: "v96"; /* 올릴 때마다 config.js BUILD와 같이 (설정 맨 아래에 "화면 v93"으로 보임 → 휴대폰이 새 화면 파일을 받았는지 확인) */
   /* 샘플 디자인(2026-12-10): 밝을 때 한지색, 휴대폰이 어두운 모드면 짙은 밤색. --card는 칸·단추 바탕, --line은 선 */
   --ink: #3b2414; --muted: #7a5b40; --paper: #f1e4c6; --paper2: #e6d3aa; --card: #f6ecd4; --line: #d6c095; --red: #8f2a1e; --gold: #d9a441; --on-red: #fff6e8;
   --night: #1c120c; --wood: #5a3a22;
@@ -367,6 +367,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 쿠팡 배너: 화면이 좁으면 비율 그대로 줄임 */
 .banner-frame { display: block; border: 0; width: min(calc(var(--bw) * 1px), 96%); height: auto; aspect-ratio: var(--bw) / var(--bh); }
 .result-banner.on { display: flex; }
+/* 디비디비딥 배너(600x130): 화면 폭에 맞춰 비율 그대로 */
+.ad-bn { display: block; width: min(320px, 96%); line-height: 0; }
+.ad-bn img { width: 100%; height: auto; aspect-ratio: 600 / 130; border-radius: 4px; }
+/* 초 밝히기 광고: 정사각형 광고 3개를 3초씩 */
+.reward-ad-in { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(86vw, 400px); }
+.reward-ad-slot { width: 100%; aspect-ratio: 1; }
+.ad-sq { display: block; width: 100%; height: 100%; line-height: 0; animation: fadeIn .35s; }
+.ad-sq img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; background: #111; }
+.reward-ad-dots { display: flex; gap: 8px; }
+.reward-ad-dots i { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+.reward-ad-dots i.on { background: #f2c94c; }
+.reward-ad .fake-ad-count { margin: 0; font-size: 30px; }
+.reward-ad-x { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #555; background: rgba(0,0,0,.5); color: #aaa; font-size: 16px; }
+.reward-ad-done { min-width: 60%; padding: .7em 1.4em; border: 0; border-radius: 14px; background: #f2c94c; color: #111; font: 700 18px var(--sans); animation: fadeIn .3s; }
+.reward-ad-seen { background: none; border: 0; color: #9a9a9a; font: 12px var(--sans); text-decoration: underline; padding: 4px 8px; }
+.reward-ad-list { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; padding: calc(20px + env(safe-area-inset-top)) 16px 20px; gap: 14px; overflow-y: auto; }
+.reward-ad-list[hidden] { display: none; }
+.reward-ad-grid { display: grid; gap: 12px; width: min(86vw, 400px); }
+.reward-ad-grid .ad-sq { aspect-ratio: 1; height: auto; }
+.reward-ad-back { background: none; border: 1px solid #666; color: #ccc; border-radius: 8px; padding: 8px 18px; font: 14px var(--sans); }
 .banner-placeholder { width: 92%; height: 76%; border: 1px dashed rgba(255,230,190,.3); border-radius: 6px; color: rgba(255,230,190,.45); font-family: var(--sans); font-size: .65em; display: flex; align-items: center; justify-content: center; }
 /* 2단계: 눈빛이 바뀐 할매 */
 .modal.awaken { background: linear-gradient(160deg, #2b2a3c, #3d3a52 60%, #24222f) !important; color: #eef0f8; box-shadow: 0 0 40px rgba(200,210,255,.35); }

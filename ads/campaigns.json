@@ -1,0 +1,260 @@
+{
+ "_설명": "디비디비딥 광고 목록. 스킬 dbdbdeep-ads가 '광고 업데이트' 때 고침. groups: M/F + 10·20·30·40(40대 이상). 그림은 디비디비딥 공식 배너 주소를 그대로 씀",
+ "updated": "2026-12-29",
+ "ads": [
+  {
+   "id": "S00280820M",
+   "camp": "C06186217P",
+   "name": "MIDWAY 청소년모델 모집",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00280820MC06186217P",
+   "banner": "https://dbdbdeep.com/site19/land/midway/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/midway/img/400x400.jpg",
+   "groups": [
+    "M10",
+    "F10"
+   ],
+   "note": "14~19세만 인정"
+  },
+  {
+   "id": "S00281593Y",
+   "camp": "C06186229T",
+   "name": "숏폼 드라마 청소년 배우",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281593YC06186229T",
+   "banner": "https://dbdbdeep.com/site19/land/letspang2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/letspang2/img/400x400.jpg",
+   "groups": [
+    "M10",
+    "F10"
+   ],
+   "note": "학생 13~19세만 인정"
+  },
+  {
+   "id": "S00282712Q",
+   "camp": "C06186230F",
+   "name": "수엑터 성인연기학원",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282712QC06186230F",
+   "banner": "https://dbdbdeep.com/site26/land/sooactor/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site26/land/sooactor/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00271042Z",
+   "camp": "C06186243V",
+   "name": "틱톡 라이브 방송자 모집",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00271042ZC06186243V",
+   "banner": "https://dbdbdeep.com/site19/land/tictok/pc/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/tictok/pc/img/400x400.jpg",
+   "groups": [
+    "F20",
+    "F30"
+   ],
+   "note": "20~35세 여성만 인정"
+  },
+  {
+   "id": "S00278634F",
+   "camp": "C06186251F",
+   "name": "자격증 온라인 무료수강",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00278634FC06186251F",
+   "banner": "https://dbdbdeep.com/site19/land/lei2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/lei2/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20",
+    "M30",
+    "F30"
+   ],
+   "note": "미성년·60세 이상 불인정"
+  },
+  {
+   "id": "S00282910T",
+   "camp": "C06186265W",
+   "name": "도로교통사고감정사",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282910TC06186265W",
+   "banner": "https://dbdbdeep.com/site26/land/licenseclub4/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site26/land/licenseclub4/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "M30"
+   ],
+   "note": "25~40세만 인정"
+  },
+  {
+   "id": "S00281258Z",
+   "camp": "C06186272V",
+   "name": "손해평가사 자격증",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281258ZC06186272V",
+   "banner": "https://dbdbdeep.com/site19/land/licenseclub/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/licenseclub/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "30~55세만 인정, 틱톡 홍보 금지"
+  },
+  {
+   "id": "S00282630B",
+   "camp": "C06186282E",
+   "name": "농산물품질관리사 자격증",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282630BC06186282E",
+   "banner": "https://dbdbdeep.com/site19/land/licenseclub3/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/licenseclub3/img/400x400.jpg",
+   "groups": [
+    "M40",
+    "F40"
+   ],
+   "note": "40~60세만 인정"
+  },
+  {
+   "id": "S00280362T",
+   "camp": "C06186298J",
+   "name": "모두이사",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00280362TC06186298J",
+   "banner": "https://dbdbdeep.com/site19/land/modoo24/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/modoo24/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20",
+    "M30"
+   ],
+   "note": "19세 미만·제주 불인정"
+  },
+  {
+   "id": "S00192568M",
+   "camp": "C06186302A",
+   "name": "이사몰",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00192568MC06186302A",
+   "banner": "https://dbdbdeep.com/site19/land/24mall/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/24mall/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40"
+   ],
+   "note": "25~50세만 인정"
+  },
+  {
+   "id": "S00281518O",
+   "camp": "C06186315U",
+   "name": "커튼명장",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281518OC06186315U",
+   "banner": "https://dbdbdeep.com/site19/land/heycurtain/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/heycurtain/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "F40"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00281358N",
+   "camp": "C06186322Z",
+   "name": "고고인터넷",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281358NC06186322Z",
+   "banner": "https://dbdbdeep.com/site19/land/gogointernet/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/gogointernet/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "M30",
+    "M40"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00282614A",
+   "camp": "C06186330X",
+   "name": "텔몬 보안",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282614AC06186330X",
+   "banner": "https://dbdbdeep.com/site19/land/telmonsecurity/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/telmonsecurity/img/400x400.jpg",
+   "groups": [
+    "M40"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00282504R",
+   "camp": "C06186345C",
+   "name": "텔몬 파크골프홈",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282504RC06186345C",
+   "banner": "https://dbdbdeep.com/site19/land/telmonpark/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/telmonpark/img/400x400.jpg",
+   "groups": [
+    "M40",
+    "F40"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00277993F",
+   "camp": "C06186359Z",
+   "name": "중등 엠베스트",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00277993FC06186359Z",
+   "banner": "https://dbdbdeep.com/site19/land/mbest/img/600x130.jpg?v=3",
+   "square": "https://dbdbdeep.com/site19/land/mbest/img/400x400.jpg?v=3",
+   "groups": [
+    "M40",
+    "F40"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00282379L",
+   "camp": "C06186370A",
+   "name": "빌리조 정수기 렌탈",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282379LC06186370A",
+   "banner": "https://dbdbdeep.com/site19/land/billyjo/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/billyjo/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "F40"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00278048M",
+   "camp": "C06186388X",
+   "name": "렛츠팡팡",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00278048MC06186388X",
+   "banner": "https://dbdbdeep.com/site19/land/letspang/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/letspang/img/400x400.jpg",
+   "groups": [
+    "F30"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00279512Q",
+   "camp": "C06186399Z",
+   "name": "코웨이 정수기",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00279512QC06186399Z",
+   "banner": "https://dbdbdeep.com/site19/land/coway2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/coway2/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "F40"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S00281433E",
+   "camp": "C06186205H",
+   "name": "모두클린",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06186205H",
+   "banner": "https://dbdbdeep.com/site19/land/modooclean/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/modooclean/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "F40"
+   ],
+   "note": "19세 미만 불인정"
+  }
+ ]
+}
