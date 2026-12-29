@@ -255,6 +255,509 @@
     "F40"
    ],
    "note": "19세 미만 불인정"
+  },
+  {
+   "id": "S00281051I",
+   "camp": "C06186538W",
+   "name": "MIDWAY 청소년모델 모집2",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281051IC06186538W",
+   "banner": "https://dbdbdeep.com/site19/land/midway2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/midway2/img/400x400.jpg",
+   "groups": [
+    "M10",
+    "F10"
+   ],
+   "note": "14~19세만 인정"
+  },
+  {
+   "id": "S00282425A",
+   "camp": "C06186547K",
+   "name": "렛츠팡팡 - 영어탐험대",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282425AC06186547K",
+   "banner": "https://dbdbdeep.com/site19/land/letspang6/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/letspang6/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "F40"
+   ],
+   "note": "어린이 영어, 부모 대상"
+  },
+  {
+   "id": "S00282727Z",
+   "camp": "C06186555M",
+   "name": "수엑터 오디션 준비 패키지",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282727ZC06186555M",
+   "banner": "https://dbdbdeep.com/site26/land/sooactor2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site26/land/sooactor2/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20"
+   ],
+   "note": "배우 지망 성인"
+  },
+  {
+   "id": "S00281123A",
+   "camp": "C06186569Q",
+   "name": "이사피플",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281123AC06186569Q",
+   "banner": "https://dbdbdeep.com/site19/land/24people/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/24people/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20",
+    "M30",
+    "F30"
+   ],
+   "note": "이사"
+  },
+  {
+   "id": "S00282570I",
+   "camp": "C06186576O",
+   "name": "용달이사참잘하는집",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282570IC06186576O",
+   "banner": "https://dbdbdeep.com/site19/land/yongdal24/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/yongdal24/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20",
+    "M30"
+   ],
+   "note": "원룸·용달 이사"
+  },
+  {
+   "id": "S00281081V",
+   "camp": "C06186581P",
+   "name": "이사스토리",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281081VC06186581P",
+   "banner": "https://dbdbdeep.com/site19/land/24story/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/24story/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40"
+   ],
+   "note": "이사"
+  },
+  {
+   "id": "S00276387C",
+   "camp": "C06186594E",
+   "name": "다이사",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00276387CC06186594E",
+   "banner": "https://dbdbdeep.com/site19/land/wematch/img/600x130.jpg?v=1",
+   "square": "https://dbdbdeep.com/site19/land/wematch/img/400x400.jpg?v=1",
+   "groups": [
+    "M20",
+    "F20",
+    "M30",
+    "F30"
+   ],
+   "note": "이사 견적"
+  },
+  {
+   "id": "S00214576Z",
+   "camp": "C06186600L",
+   "name": "24번가",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00214576ZC06186600L",
+   "banner": "https://dbdbdeep.com/site17/pc/24st/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site17/pc/24st/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "M30",
+    "F30",
+    "M40"
+   ],
+   "note": "25~50세만 인정"
+  },
+  {
+   "id": "S00282677R",
+   "camp": "C06186611U",
+   "name": "시그니처클린",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282677RC06186611U",
+   "banner": "https://dbdbdeep.com/site26/land/signatureclean/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site26/land/signatureclean/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "F40"
+   ],
+   "note": "입주·이사 청소"
+  },
+  {
+   "id": "S00282073W",
+   "camp": "C06186629X",
+   "name": "복합기 렌탈",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282073WC06186629X",
+   "banner": "https://dbdbdeep.com/site19/land/bokhapgi/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/bokhapgi/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "사무실"
+  },
+  {
+   "id": "S00282495H",
+   "camp": "C06186639S",
+   "name": "제육이와 짜글이 창업",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282495HC06186639S",
+   "banner": "https://dbdbdeep.com/site19/land/jjagri/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/jjagri/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40",
+    "F40"
+   ],
+   "note": "외식 창업"
+  },
+  {
+   "id": "S00281746O",
+   "camp": "C06186644Z",
+   "name": "코웨이 정수기2",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281746OC06186644Z",
+   "banner": "https://dbdbdeep.com/site19/land/coway3/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/coway3/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "정수기 렌탈"
+  },
+  {
+   "id": "S00282259R",
+   "camp": "C06186652G",
+   "name": "법무법인성진",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282259RC06186652G",
+   "banner": "https://dbdbdeep.com/site19/land/smkt/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/smkt/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "법률 상담 (사용자 결정으로 넣음)"
+  },
+  {
+   "id": "S00282229S",
+   "camp": "C06186661G",
+   "name": "한성회계법인 세무관리",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282229SC06186661G",
+   "banner": "https://dbdbdeep.com/site19/land/hansung/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/hansung/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40",
+    "F40"
+   ],
+   "note": "사업자 세무"
+  },
+  {
+   "id": "S00282588T",
+   "camp": "C06186678D",
+   "name": "올픽 인터넷",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282588TC06186678D",
+   "banner": "https://dbdbdeep.com/site19/land/allpick/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/allpick/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20",
+    "M30",
+    "F30"
+   ],
+   "note": "인터넷 가입"
+  },
+  {
+   "id": "S00282654X",
+   "camp": "C06186689Y",
+   "name": "밀크티",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282654XC06186689Y",
+   "banner": "https://dbdbdeep.com/site19/land/milkt2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/milkt2/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "F40"
+   ],
+   "note": "초등 자녀 둔 30~50세 여성만 인정"
+  },
+  {
+   "id": "S00282401I",
+   "camp": "C06186699D",
+   "name": "텔몬차저 전기차 충전기",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282401IC06186699D",
+   "banner": "https://dbdbdeep.com/site19/land/telmonchajeo/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/telmonchajeo/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "전기차 충전기"
+  },
+  {
+   "id": "S00282326U",
+   "camp": "C06186705T",
+   "name": "오케이종합철거",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282326UC06186705T",
+   "banner": "https://dbdbdeep.com/site19/land/okjonghap/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/okjonghap/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "철거"
+  },
+  {
+   "id": "S00282449W",
+   "camp": "C06186717P",
+   "name": "텔몬톡",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282449WC06186717P",
+   "banner": "https://dbdbdeep.com/site19/land/telmontok/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/telmontok/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "사업자 AI 전화"
+  },
+  {
+   "id": "S00282930I",
+   "camp": "C06186721S",
+   "name": "텔몬 기업전화",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282930IC06186721S",
+   "banner": "https://dbdbdeep.com/site26/land/telmonphone/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site26/land/telmonphone/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "사업자 전화"
+  },
+  {
+   "id": "S00281737D",
+   "camp": "C06186734H",
+   "name": "브니엘철거연합",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281737DC06186734H",
+   "banner": "https://dbdbdeep.com/site19/land/bniel/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/bniel/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "철거"
+  },
+  {
+   "id": "S00277833X",
+   "camp": "C06186740S",
+   "name": "웅진 스마트올 중학",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00277833XC06186740S",
+   "banner": "https://dbdbdeep.com/site19/land/smartallmid/img/600x130.jpg?v=6",
+   "square": "https://dbdbdeep.com/site19/land/smartallmid/img/400x400.jpg?v=6",
+   "groups": [
+    "M40",
+    "F40"
+   ],
+   "note": "중학생 부모"
+  },
+  {
+   "id": "S00281290C",
+   "camp": "C06186754D",
+   "name": "손해평가사 자격증2",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281290CC06186754D",
+   "banner": "https://dbdbdeep.com/site19/land/licenseclub2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/licenseclub2/img/400x400.jpg",
+   "groups": [
+    "M40",
+    "F40"
+   ],
+   "note": "40~60세만 인정"
+  },
+  {
+   "id": "S00282687T",
+   "camp": "C06186764D",
+   "name": "법무법인 서앤율 이혼",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282687TC06186764D",
+   "banner": "https://dbdbdeep.com/site26/land/seoyullaw2/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site26/land/seoyullaw2/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "이혼 상담 (사용자 결정으로 넣음)"
+  },
+  {
+   "id": "S00281139K",
+   "camp": "C06186773K",
+   "name": "밀당PT",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00281139KC06186773K",
+   "banner": "https://dbdbdeep.com/site19/land/pt/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/pt/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "중고생 학습, 부모 대상"
+  },
+  {
+   "id": "S00278188Q",
+   "camp": "C06186780X",
+   "name": "필드멘토",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00278188QC06186780X",
+   "banner": "https://dbdbdeep.com/site19/land/fieldmentor/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/fieldmentor/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "기업 골프행사"
+  },
+  {
+   "id": "S00280884V",
+   "camp": "C06186792P",
+   "name": "탑티어커피 창업",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00280884VC06186792P",
+   "banner": "https://dbdbdeep.com/site19/land/toptiercoffee/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/toptiercoffee/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "카페 창업"
+  },
+  {
+   "id": "S00282362L",
+   "camp": "C06186807E",
+   "name": "픽클AI 인터넷 교체",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282362LC06186807E",
+   "banner": "https://dbdbdeep.com/site19/land/pickle/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/pickle/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20",
+    "M30",
+    "F30",
+    "M40"
+   ],
+   "note": "인터넷 교체"
+  },
+  {
+   "id": "S00277758T",
+   "camp": "C06186818G",
+   "name": "슈퍼브이",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00277758TC06186818G",
+   "banner": "https://dbdbdeep.com/site19/land/superv/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/superv/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "F40"
+   ],
+   "note": "유아·초등 학습, 부모 대상"
+  },
+  {
+   "id": "S00280775X",
+   "camp": "C06186824W",
+   "name": "강남스마일안과",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00280775XC06186824W",
+   "banner": "https://dbdbdeep.com/site19/land/smile-i/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/smile-i/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "F20",
+    "M30",
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "19~60세만 인정. 2026-12-29 잔여DB 0건 (사용자 결정으로 넣음)"
+  },
+  {
+   "id": "S00277679J",
+   "camp": "C06186834E",
+   "name": "제이컴퍼니 인터넷가입",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00277679JC06186834E",
+   "banner": "https://dbdbdeep.com/site19/land/jcompany/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/jcompany/img/400x400.jpg",
+   "groups": [
+    "M20",
+    "M30",
+    "F30",
+    "M40"
+   ],
+   "note": "인터넷 가입"
+  },
+  {
+   "id": "S00279027I",
+   "camp": "C06186847A",
+   "name": "노란마켓 (공부폰 개통)",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00279027IC06186847A",
+   "banner": "https://dbdbdeep.com/site19/land/yellow_market/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/yellow_market/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "자녀 공부폰, 부모 대상"
+  },
+  {
+   "id": "S00275936C",
+   "camp": "C06186852X",
+   "name": "오븐마루치킨 창업",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00275936CC06186852X",
+   "banner": "https://dbdbdeep.com/site19/land/ovenmaru/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/ovenmaru/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "M40"
+   ],
+   "note": "치킨 창업"
+  },
+  {
+   "id": "S00276963R",
+   "camp": "C06186861R",
+   "name": "그집에 커튼 그리고 블라인드",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00276963RC06186861R",
+   "banner": "https://dbdbdeep.com/site19/land/homecb/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/homecb/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "F40"
+   ],
+   "note": "커튼·블라인드"
+  },
+  {
+   "id": "S00237452U",
+   "camp": "C06186876I",
+   "name": "나래전문과외",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00237452UC06186876I",
+   "banner": "https://dbdbdeep.com/site19/land/narae_study/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/narae_study/img/400x400.jpg",
+   "groups": [
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "과외, 부모 대상"
+  },
+  {
+   "id": "S00282606B",
+   "camp": "C06186888M",
+   "name": "더리본 가전결합상조",
+   "url": "https://dbdbdeep.com/ma/link.php?lncd=S00282606BC06186888M",
+   "banner": "https://dbdbdeep.com/site19/land/thereborn/img/600x130.jpg",
+   "square": "https://dbdbdeep.com/site19/land/thereborn/img/400x400.jpg",
+   "groups": [
+    "M30",
+    "F30",
+    "M40",
+    "F40"
+   ],
+   "note": "25~70세만 인정. 상조(보험류, 사용자 결정으로 넣음). 일잔여DB가 0일 때 있음"
   }
  ]
 }

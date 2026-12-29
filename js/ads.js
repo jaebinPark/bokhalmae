@@ -21,7 +21,7 @@ function okAd(a) {
   if (teen && teen !== a.groups.length) return false; // 10대 광고는 10대에게만 (어른 집단과 섞이면 뺌)
   if ( !/^https:\/\/([a-z0-9-]+\.)*dbdbdeep\.com\//.test(a.url || "")) return false;
   if (a.until && a.until < new Date().toISOString().slice(0, 10)) return false;
-  return [a.banner, a.square].every(p => !p || /^https:\/\/dbdbdeep\.com\/site\d+\/land\/[\w/-]+\/img\/\d+x\d+\.(jpg|png|gif)(\?v=\d+)?$/.test(p)); // 디비디비딥 공식 배너 그림만
+  return [a.banner, a.square].every(p => !p || /^https:\/\/dbdbdeep\.com\/site\d+\/[\w/-]+\/img\/\d+x\d+\.(jpg|png|gif)(\?v=\d+)?$/.test(p)); // 디비디비딥 공식 배너 그림만
 }
 
 /** 보는 사람의 집단: "M30"처럼 성별+나이대. 모르면 "" (모든 광고 중에서 고름) */
